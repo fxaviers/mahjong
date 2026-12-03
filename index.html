@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="jade">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F3D31">
+  <meta name="description" content="Paciência Mahjong Clássica em português: 5 tabuleiros tradicionais, música ambiente suave e funcionamento 100% offline.">
+  <script>
+    try {
+      var raw = localStorage.getItem('mahjong_v1_settings');
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        var themes = { jade: '#0F3D31', wood: '#32150E', night: '#111B2B' };
+        if (parsed && themes[parsed.theme]) {
+          document.documentElement.dataset.theme = parsed.theme;
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.content = themes[parsed.theme];
+        }
+      }
+    } catch (e) {}
+  </script>
+  <title>Mahjong Clássico</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior compacta (HUD) -->
+    <header class="top-hud">
+      <button
+        type="button"
+        id="btn-layout-pill"
+        class="layout-pill"
+        aria-label="Escolher tabuleiro"
+      >
+        <span id="hud-layout-name" class="layout-pill-name">Jardim Clássico</span>
+        <svg class="icon-xs" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06z" clip-rule="evenodd"/>
+        </svg>
+      </button>
+
+      <div class="hud-stats" role="group" aria-label="Progresso da partida">
+        <div class="hud-stat">
+          <span class="hud-stat-label">Peças</span>
+          <strong id="stat-tiles" class="hud-stat-value">72</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat-label">Pares</span>
+          <strong id="stat-pairs" class="hud-stat-value">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat-label">Tempo</span>
+          <strong id="stat-timer" class="hud-stat-value">00:00</strong>
+        </div>
+      </div>
+
+      <div class="hud-actions" role="group" aria-label="Áudio, instalação e ajustes">
+        <button
+          type="button"
+          id="btn-music-toggle"
+          class="hud-icon-btn"
+          aria-pressed="true"
+          aria-label="Alternar música ambiente"
+          title="Música ambiente"
+        >
+          <svg id="icon-music-on" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <svg id="icon-music-off" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+            <path d="M2 2l20 20"/>
+          </svg>
+          <span class="hud-btn-label">Música</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-install"
+          class="hud-icon-btn hud-install-btn"
+          aria-label="Instalar aplicativo"
+          hidden
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span class="hud-btn-label">Instalar</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-settings"
+          class="hud-icon-btn"
+          aria-label="Abrir ajustes"
+          title="Ajustes"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Palco principal do tabuleiro -->
+    <main id="board-stage" class="board-stage">
+      <div id="board-scroller" class="board-scroller">
+        <div
+          id="board-canvas"
+          class="board-canvas"
+          role="region"
+          aria-label="Tabuleiro de Mahjong"
+        >
+          <div id="tiles-layer" class="tiles-layer"></div>
+          <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Botão de zoom para tabuleiros grandes em tela compacta -->
+      <button
+        type="button"
+        id="btn-zoom"
+        class="zoom-toggle-btn"
+        aria-pressed="false"
+        aria-label="Ampliar tabuleiro para facilitar o toque"
+        hidden
+      >
+        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+        </svg>
+        <span id="zoom-label">1×</span>
+      </button>
+
+      <!-- Pílula discreta de boas-vindas / áudio pronto -->
+      <p id="onboarding-pill" class="onboarding-pill">
+        Toque em qualquer peça para começar • Música suave pronta
+      </p>
+
+      <!-- Aviso breve de status / dica de jogo -->
+      <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+    </main>
+
+    <!-- Barra inferior ergonômica para o polegar -->
+    <nav class="bottom-bar" aria-label="Controles da partida">
+      <button type="button" id="btn-hint" class="thumb-btn">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.74V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.26A7 7 0 0 0 12 2z"/>
+        </svg>
+        <span>Dica</span>
+      </button>
+
+      <button type="button" id="btn-undo" class="thumb-btn" disabled>
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7v6h6"/>
+          <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+        </svg>
+        <span>Desfazer</span>
+      </button>
+
+      <button type="button" id="btn-shuffle" class="thumb-btn">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+        </svg>
+        <span>Embaralhar</span>
+      </button>
+
+      <button type="button" id="btn-layouts" class="thumb-btn">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span>Tabuleiros</span>
+      </button>
+
+      <button type="button" id="btn-new-game" class="thumb-btn">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+          <path d="M21 3v6h-6"/>
+        </svg>
+        <span>Novo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Escolher Tabuleiro -->
+  <dialog id="dialog-layouts" class="app-dialog" closedby="any" aria-labelledby="dialog-layouts-title">
+    <div class="dialog-header">
+      <h2 id="dialog-layouts-title" class="dialog-title">Escolher Tabuleiro</h2>
+      <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar escolha de tabuleiro" autofocus>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-intro">Selecione um formato clássico. Todas as partidas são geradas com solução garantida.</p>
+      <div id="layouts-list" class="layouts-list"></div>
+    </div>
+  </dialog>
+
+  <!-- Modal: Ajustes -->
+  <dialog id="dialog-settings" class="app-dialog" closedby="any" aria-labelledby="dialog-settings-title">
+    <div class="dialog-header">
+      <h2 id="dialog-settings-title" class="dialog-title">Ajustes</h2>
+      <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar ajustes">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body settings-body">
+      <section class="settings-section" aria-labelledby="settings-theme-heading">
+        <h3 id="settings-theme-heading" class="settings-heading">Tema da Mesa</h3>
+        <div class="theme-picker" role="radiogroup" aria-labelledby="settings-theme-heading">
+          <button type="button" class="theme-chip" data-theme-option="jade" role="radio" aria-checked="true">
+            <span class="theme-swatch theme-swatch-jade" aria-hidden="true"></span>
+            <span>Jade Imperial</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme-option="wood" role="radio" aria-checked="false">
+            <span class="theme-swatch theme-swatch-wood" aria-hidden="true"></span>
+            <span>Jacarandá</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme-option="night" role="radio" aria-checked="false">
+            <span class="theme-swatch theme-swatch-night" aria-hidden="true"></span>
+            <span>Noite Serena</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-audio-heading">
+        <h3 id="settings-audio-heading" class="settings-heading">Som e Música</h3>
+
+        <label class="toggle-row" for="toggle-music">
+          <span class="toggle-text">
+            <span class="toggle-title">Música ambiente</span>
+            <span class="toggle-desc">Melodia pentatônica suave em tempo real</span>
+          </span>
+          <input type="checkbox" id="toggle-music" class="switch-input">
+        </label>
+
+        <div class="control-row">
+          <label for="select-music-track" class="control-label">Melodia</label>
+          <select id="select-music-track" class="select-control"></select>
+        </div>
+
+        <div class="control-row">
+          <label for="range-music-volume" class="control-label">Volume da música</label>
+          <input type="range" id="range-music-volume" class="range-control" min="0" max="1" step="0.05">
+        </div>
+
+        <label class="toggle-row" for="toggle-sfx">
+          <span class="toggle-text">
+            <span class="toggle-title">Efeitos sonoros</span>
+            <span class="toggle-desc">Toque tátil das peças e sinos de vitória</span>
+          </span>
+          <input type="checkbox" id="toggle-sfx" class="switch-input">
+        </label>
+
+        <div class="control-row">
+          <label for="range-sfx-volume" class="control-label">Volume dos efeitos</label>
+          <input type="range" id="range-sfx-volume" class="range-control" min="0" max="1" step="0.05">
+        </div>
+      </section>
+
+      <section class="settings-section" aria-labelledby="settings-assist-heading">
+        <h3 id="settings-assist-heading" class="settings-heading">Assistência Visual</h3>
+
+        <label class="toggle-row" for="toggle-highlight-free">
+          <span class="toggle-text">
+            <span class="toggle-title">Ocultar peças bloqueadas</span>
+            <span class="toggle-desc">Mantém peças presas viradas para baixo até ficarem livres</span>
+          </span>
+          <input type="checkbox" id="toggle-highlight-free" class="switch-input">
+        </label>
+
+        <label class="toggle-row" for="toggle-show-indices">
+          <span class="toggle-text">
+            <span class="toggle-title">Mostrar números nas peças</span>
+            <span class="toggle-desc">Exibe índices nos cantos (1–9, L/S/O/N, F1–F4)</span>
+          </span>
+          <input type="checkbox" id="toggle-show-indices" class="switch-input">
+        </label>
+      </section>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-primary" data-dialog-close autofocus>Concluir</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Vitória -->
+  <dialog id="dialog-victory" class="app-dialog dialog-compact" closedby="any" aria-labelledby="dialog-victory-title">
+    <div class="dialog-header">
+      <h2 id="dialog-victory-title" class="dialog-title">Vitória!</h2>
+      <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar janela de vitória">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body victory-body">
+      <div class="victory-crest" aria-hidden="true">✦</div>
+      <p id="victory-subtitle" class="victory-subtitle">Você concluiu o tabuleiro Jardim Clássico!</p>
+      <p id="victory-record-badge" class="victory-record-badge" hidden>Novo recorde de tempo!</p>
+
+      <dl class="victory-stats">
+        <div class="victory-stat-card">
+          <dt>Tempo</dt>
+          <dd id="victory-time">00:00</dd>
+        </div>
+        <div class="victory-stat-card">
+          <dt>Dicas</dt>
+          <dd id="victory-hints">0</dd>
+        </div>
+        <div class="victory-stat-card">
+          <dt>Melhor tempo</dt>
+          <dd id="victory-best">00:00</dd>
+        </div>
+        <div class="victory-stat-card">
+          <dt>Vitórias</dt>
+          <dd id="victory-wins">1</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="dialog-footer dialog-footer-stack">
+      <button type="button" id="btn-victory-new" class="btn-primary" autofocus>Jogar novamente</button>
+      <button type="button" id="btn-victory-layouts" class="btn-secondary">Outro tabuleiro</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Sem Pares Disponíveis -->
+  <dialog id="dialog-nomoves" class="app-dialog dialog-compact" closedby="any" aria-labelledby="dialog-nomoves-title">
+    <div class="dialog-header">
+      <h2 id="dialog-nomoves-title" class="dialog-title">Sem pares disponíveis</h2>
+      <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar aviso de sem movimentos">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-message">Não restam combinações livres no momento. Você pode embaralhar as peças restantes, desfazer a última jogada ou começar uma nova partida.</p>
+    </div>
+    <div class="dialog-footer dialog-footer-stack">
+      <button type="button" id="btn-nomoves-shuffle" class="btn-primary" autofocus>Embaralhar peças</button>
+      <button type="button" id="btn-nomoves-undo" class="btn-secondary">Desfazer última jogada</button>
+      <button type="button" id="btn-nomoves-new" class="btn-ghost">Novo jogo</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Confirmar Novo Jogo / Troca de Tabuleiro -->
+  <dialog id="dialog-confirm-new" class="app-dialog dialog-compact" closedby="any" aria-labelledby="dialog-confirm-new-title">
+    <div class="dialog-header">
+      <h2 id="dialog-confirm-new-title" class="dialog-title">Iniciar nova partida?</h2>
+      <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar confirmação">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirm-new-message" class="dialog-message">O andamento da partida atual será substituído por um novo tabuleiro.</p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btn-confirm-cancel" class="btn-secondary" data-dialog-close autofocus>Cancelar</button>
+      <button type="button" id="btn-confirm-ok" class="btn-primary">Confirmar</button>
+    </div>
+  </dialog>
+
+  <script defer src="./js/tiles-data.js"></script>
+  <script defer src="./js/layouts.js"></script>
+  <script defer src="./js/engine.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/tiles-svg.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>

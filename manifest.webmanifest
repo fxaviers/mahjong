@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Mahjong Clássico",
+  "short_name": "Mahjong",
+  "description": "Paciência Mahjong clássica em português, com 5 tabuleiros tradicionais, música ambiente suave e funcionamento 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "lang": "pt-BR",
+  "display": "standalone",
+  "background_color": "#0F3D31",
+  "theme_color": "#0F3D31",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

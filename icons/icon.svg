@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="jadeBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#175746" />
+      <stop offset="100%" stop-color="#0F3D31" />
+    </radialGradient>
+    <linearGradient id="ivoryFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF2" />
+      <stop offset="100%" stop-color="#F2E7CE" />
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EBD094" />
+      <stop offset="50%" stop-color="#D4AF6A" />
+      <stop offset="100%" stop-color="#B1883E" />
+    </linearGradient>
+  </defs>
+
+  <!-- Imperial Jade rounded icon base -->
+  <rect width="512" height="512" rx="112" fill="url(#jadeBg)" />
+
+  <!-- Antique Gold double border -->
+  <rect x="22" y="22" width="468" height="468" rx="94" fill="none" stroke="url(#goldTrim)" stroke-width="5" />
+  <rect x="34" y="34" width="444" height="444" rx="84" fill="none" stroke="#D4AF6A" stroke-width="1.5" opacity="0.45" />
+
+  <!-- Soft tile shadow on jade felt -->
+  <rect x="134" y="96" width="266" height="348" rx="30" fill="#07221B" opacity="0.52" />
+
+  <!-- 3D Mahjong tile: Imperial Jade back layer -->
+  <rect x="132" y="88" width="258" height="338" rx="28" fill="#1D6B4F" stroke="#134C38" stroke-width="2" />
+
+  <!-- 3D Mahjong tile: Bone/Ivory bevel step -->
+  <rect x="125" y="81" width="258" height="338" rx="28" fill="#DFD1B4" />
+
+  <!-- 3D Mahjong tile: Top Ivory face -->
+  <rect x="118" y="74" width="258" height="338" rx="28" fill="url(#ivoryFace)" stroke="#FAF4E6" stroke-width="2" />
+  <rect x="132" y="88" width="230" height="310" rx="20" fill="none" stroke="#D4AF6A" stroke-width="2" opacity="0.72" />
+
+  <!-- Subtle corner ornaments on tile face -->
+  <path d="M144 106 H158 M144 106 V120 M350 106 H336 M350 106 V120 M144 380 H158 M144 380 V366 M350 380 H336 M350 380 V366"
+        fill="none" stroke="#D4AF6A" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+
+  <!-- Ornate Gold Lotus Medallion Halo -->
+  <g transform="translate(247, 243)">
+    <circle cx="0" cy="0" r="88" fill="none" stroke="#D4AF6A" stroke-width="2.5" opacity="0.55" />
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#1D6B4F" stroke-width="1.5" opacity="0.3" />
+    <g fill="#D4AF6A" opacity="0.32">
+      <ellipse cx="0" cy="-76" rx="8" ry="15" />
+      <ellipse cx="0" cy="-76" rx="8" ry="15" transform="rotate(45)" />
+      <ellipse cx="0" cy="-76" rx="8" ry="15" transform="rotate(90)" />
+      <ellipse cx="0" cy="-76" rx="8" ry="15" transform="rotate(135)" />
+      <ellipse cx="0" cy="-76" rx="8" ry="15" transform="rotate(180)" />
+      <ellipse cx="0" cy="-76" rx="8" ry="15" transform="rotate(225)" />
+      <ellipse cx="0" cy="-76" rx="8" ry="15" transform="rotate(270)" />
+      <ellipse cx="0" cy="-76" rx="8" ry="15" transform="rotate(315)" />
+    </g>
+
+    <!-- Ornate Imperial Crimson & Gold '中' Emblem -->
+    <g>
+      <!-- Gold drop accent -->
+      <path d="M -52 -42 H 52 V 28 H -52 Z" fill="none" stroke="#D4AF6A" stroke-width="15" stroke-linejoin="round" transform="translate(3,3)" opacity="0.55" />
+      <rect x="-8" y="-82" width="16" height="164" rx="8" fill="#D4AF6A" transform="translate(3,3)" opacity="0.55" />
+      <!-- Crimson main emblem -->
+      <path d="M -52 -42 H 52 V 28 H -52 Z" fill="none" stroke="#B8292F" stroke-width="15" stroke-linejoin="round" />
+      <rect x="-8" y="-82" width="16" height="164" rx="8" fill="#B8292F" />
+      <!-- Inner gold filigree jewel -->
+      <circle cx="0" cy="-7" r="9" fill="#D4AF6A" />
+      <circle cx="0" cy="-7" r="4" fill="#FAF4E6" />
+    </g>
+  </g>
+</svg>
