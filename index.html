@@ -191,7 +191,7 @@
   </div>
 
   <!-- Modal: Escolher Tabuleiro -->
-  <dialog id="dialog-layouts" class="app-dialog" closedby="any" aria-labelledby="dialog-layouts-title">
+  <dialog id="dialog-layouts" class="app-dialog" closedby="none" aria-labelledby="dialog-layouts-title">
     <div class="dialog-header">
       <h2 id="dialog-layouts-title" class="dialog-title">Escolher Tabuleiro</h2>
       <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar escolha de tabuleiro" autofocus>
@@ -204,10 +204,13 @@
       <p class="dialog-intro">Selecione um formato clássico. Todas as partidas são geradas com solução garantida.</p>
       <div id="layouts-list" class="layouts-list"></div>
     </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-secondary" data-dialog-close>Voltar</button>
+    </div>
   </dialog>
 
   <!-- Modal: Ajustes -->
-  <dialog id="dialog-settings" class="app-dialog" closedby="any" aria-labelledby="dialog-settings-title">
+  <dialog id="dialog-settings" class="app-dialog" closedby="none" aria-labelledby="dialog-settings-title">
     <div class="dialog-header">
       <h2 id="dialog-settings-title" class="dialog-title">Ajustes</h2>
       <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar ajustes">
@@ -296,14 +299,9 @@
   </dialog>
 
   <!-- Modal: Vitória -->
-  <dialog id="dialog-victory" class="app-dialog dialog-compact" closedby="any" aria-labelledby="dialog-victory-title">
+  <dialog id="dialog-victory" class="app-dialog dialog-compact" closedby="none" aria-labelledby="dialog-victory-title">
     <div class="dialog-header">
       <h2 id="dialog-victory-title" class="dialog-title">Vitória!</h2>
-      <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar janela de vitória">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <path d="M18 6 6 18M6 6l12 12"/>
-        </svg>
-      </button>
     </div>
     <div class="dialog-body victory-body">
       <div class="victory-crest" aria-hidden="true">✦</div>
@@ -336,14 +334,9 @@
   </dialog>
 
   <!-- Modal: Sem Pares Disponíveis -->
-  <dialog id="dialog-nomoves" class="app-dialog dialog-compact" closedby="any" aria-labelledby="dialog-nomoves-title">
+  <dialog id="dialog-nomoves" class="app-dialog dialog-compact" closedby="none" aria-labelledby="dialog-nomoves-title">
     <div class="dialog-header">
       <h2 id="dialog-nomoves-title" class="dialog-title">Sem pares disponíveis</h2>
-      <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar aviso de sem movimentos">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <path d="M18 6 6 18M6 6l12 12"/>
-        </svg>
-      </button>
     </div>
     <div class="dialog-body">
       <p class="dialog-message">Não restam combinações livres no momento. Você pode embaralhar as peças restantes, desfazer a última jogada ou começar uma nova partida.</p>
@@ -356,14 +349,9 @@
   </dialog>
 
   <!-- Modal: Confirmar Novo Jogo / Troca de Tabuleiro -->
-  <dialog id="dialog-confirm-new" class="app-dialog dialog-compact" closedby="any" aria-labelledby="dialog-confirm-new-title">
+  <dialog id="dialog-confirm-new" class="app-dialog dialog-compact" closedby="none" aria-labelledby="dialog-confirm-new-title">
     <div class="dialog-header">
       <h2 id="dialog-confirm-new-title" class="dialog-title">Iniciar nova partida?</h2>
-      <button type="button" class="dialog-close-btn" data-dialog-close aria-label="Fechar confirmação">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <path d="M18 6 6 18M6 6l12 12"/>
-        </svg>
-      </button>
     </div>
     <div class="dialog-body">
       <p id="confirm-new-message" class="dialog-message">O andamento da partida atual será substituído por um novo tabuleiro.</p>

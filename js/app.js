@@ -123,6 +123,7 @@ const appState = {
   lastTickAt: 0,
   toastTimeout: null,
   pendingConfirmAction: null,
+  returnToVictoryOnLayoutsClose: false,
   deferredInstallPrompt: null,
   closingDialogs: new WeakMap(),
   flipTimers: new WeakMap(),
@@ -149,16 +150,6 @@ function prefersReducedMotion() {
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
-
-function outside(e, dialog) {
-  const r = dialog.getBoundingClientRect();
-  return (
-    e.clientX < r.left ||
-    e.clientX > r.right ||
-    e.clientY < r.top ||
-    e.clientY > r.bottom
   );
 }
 
@@ -210,35 +201,28 @@ function closeDialog(dialog, returnValue = '') {
 
 function setupAllDialogs() {
   const dialogs = Array.from(document.querySelectorAll('dialog.app-dialog'));
-  const supportsClosedBy =
-    typeof HTMLDialogElement !== 'undefined' &&
-    'closedBy' in HTMLDialogElement.prototype;
 
   for (const dialog of dialogs) {
     dialog.addEventListener('close', () => {
       delete dialog.dataset.closing;
       dialog.returnValue = '';
+
+      if (dialog === dom.dialogConfirmNew) {
+        appState.pendingConfirmAction = null;
+      }
+
+      if (dialog === dom.dialogLayouts && appState.returnToVictoryOnLayoutsClose) {
+        appState.returnToVictoryOnLayoutsClose = false;
+        if (appState.game?.completed) {
+          openDialog(dom.dialogVictory);
+        }
+      }
     });
 
-    if (!canTransitionDisplay() && !prefersReducedMotion()) {
-      dialog.addEventListener('cancel', (event) => {
-        event.preventDefault();
-        closeDialog(dialog);
-      });
-    }
-
-    if (!supportsClosedBy) {
-      let downOutside = false;
-      dialog.addEventListener('pointerdown', (event) => {
-        downOutside = event.target === dialog && outside(event, dialog);
-      });
-      dialog.addEventListener('pointerup', (event) => {
-        if (downOutside && event.target === dialog && outside(event, dialog)) {
-          closeDialog(dialog);
-        }
-        downOutside = false;
-      });
-    }
+    // Impede fechamento por Esc ou gesto de voltar sem escolha explícita no modal
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+    });
 
     const closeButtons = dialog.querySelectorAll('[data-dialog-close]');
     for (const btn of closeButtons) {
@@ -936,6 +920,7 @@ function renderLayoutsDialog() {
 
     card.addEventListener('click', () => {
       unlockAudioOnGesture();
+      appState.returnToVictoryOnLayoutsClose = false;
       closeDialog(dom.dialogLayouts);
       if (layout.id === appState.game?.layoutId && !appState.game?.completed) {
         return;
@@ -987,6 +972,7 @@ function setupEventListeners() {
 
   const openLayoutsPicker = () => {
     unlockAudioOnGesture();
+    appState.returnToVictoryOnLayoutsClose = Boolean(appState.game?.completed);
     renderLayoutsDialog();
     openDialog(dom.dialogLayouts);
   };
@@ -1017,6 +1003,7 @@ function setupEventListeners() {
   });
 
   dom.btnVictoryLayouts.addEventListener('click', () => {
+    appState.returnToVictoryOnLayoutsClose = true;
     closeDialog(dom.dialogVictory);
     renderLayoutsDialog();
     openDialog(dom.dialogLayouts);
